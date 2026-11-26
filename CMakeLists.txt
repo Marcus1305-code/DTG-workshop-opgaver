@@ -1,0 +1,1 @@
+add_executable(workshop4 workshop4.c)
