@@ -37,6 +37,7 @@ int isGcd1(int x){
 }
 
 /* This function should return 1 if 9^x-2 mod 5 = 2 and 0 otherwise */
+//skal laves lidt om på
 int is2mod5(int x){
     int sum = 0;
 
