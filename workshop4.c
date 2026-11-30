@@ -37,11 +37,15 @@ int isGcd1(int x){
 }
 
 /* This function should return 1 if 9^x-2 mod 5 = 2 and 0 otherwise */
-//skal laves lidt om på
+    //skal laves lidt om på
 int is2mod5(int x){
-    int sum = 0;
+    int sum = 1;
 
-    sum = (int)(pow(9, x)-2) % 5;
+    for (int i = 1; i <= x; i++) {
+        sum = sum * 9 % 5;
+    }
+    // pluser 5 for at være sikker på ikke at få et engativ tal
+    sum = (sum - 2 + 5) % 5;
     if (sum == 2) {
         return 1;
     }
@@ -60,7 +64,7 @@ int main(void){
     p = isPrime(x);
     q = isGcd1(x);
     r = is2mod5(x);
-    // alle 3 må ikke være sande på samme tid
+
     if ((p && !r) || !(p || !q || r) || (!p && !q && r)){
         printf("You have found a valid x\n");
         printf("p is %d, q is %d, and r is %d\n", p,q,r);
